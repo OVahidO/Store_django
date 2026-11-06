@@ -25,6 +25,7 @@ admin.site.index_title = 'Admin'
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('app/', include('app_1.urls')),
+    path('store/', include('store_.urls')),
 ]
 
 if settings.DEBUG:
