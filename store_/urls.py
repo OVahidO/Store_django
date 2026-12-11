@@ -1,9 +1,16 @@
 from django.urls import path
+from django.urls import include
+from rest_framework.routers import DefaultRouter
 from . import views
 
+router = DefaultRouter()
+router.register('product', views.ProductViewSet)
+router.register('collections', views.CollectionsViewSet)
+
 urlpatterns = [
-    path('product/', views.product_list),
-    path('collections/', views.collections),
-    path('product/<int:id>', views.product_detail),
-    path('collections/<int:pk>', views.collection_detail, name='collection_deail'),
+    path('', include(router.urls)),
+    # path('product/', views.ProductList.as_view()),
+    # path('collections/', views.Collections.as_view()),
+    # path('product/<int:pk>', views.ProductDetail.as_view()),
+    # path('collections/<int:pk>', views.collection_detail, name='collection_deail'),
 ]
